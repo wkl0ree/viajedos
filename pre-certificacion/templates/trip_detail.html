@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="panel">
+    <p><a class="back-link" href="{{ url_for('dashboard') }}">&#8592; Volver al tablero</a></p>
+  <h2>{{ trip.destination }}</h2>
+  <p class="muted">Planificado por: {{ trip.owner.first_name }} {{ trip.owner.last_name }}</p>
+    <p>{{ trip.description }}</p>
+    <p class="dates">{{ trip.start_date }} - {{ trip.end_date }}</p>
+
+    <div class="actions">
+      {% if trip.user_id == current_user.user_id %}
+        <a class="btn btn-danger" href="{{ url_for('cancel_trip', trip_id=trip.trip_id) }}">Eliminar viaje</a>
+      {% else %}
+        {% if current_user in trip.participants %}
+          <a class="btn btn-cancel" href="{{ url_for('cancel_trip', trip_id=trip.trip_id) }}">Retirarse</a>
+        {% else %}
+          <a class="btn btn-join" href="{{ url_for('join_trip', trip_id=trip.trip_id) }}">Unirse</a>
+        {% endif %}
+      {% endif %}
+    </div>
+
+    <h4>Usuarios que se han unido:</h4>
+    {% if joined_users %}
+      <ul>
+      {% for u in joined_users %}
+        <li>{{ u.first_name }} {{ u.last_name }}</li>
+      {% endfor %}
+      </ul>
+    {% else %}
+      <p>Nadie se ha unido aún.</p>
+    {% endif %}
+  </div>
+{% endblock %}

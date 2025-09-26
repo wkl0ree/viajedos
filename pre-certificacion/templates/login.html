@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="center-wrap">
+    <div class="panel form-panel auth-panel">
+      <h2 class="center">Iniciar Sesión</h2>
+      <form method="post">
+        {{ form.hidden_tag() }}
+        <div class="form-row">{{ form.email.label }} {{ form.email(size=32) }}</div>
+        <div class="form-row">{{ form.password.label }} {{ form.password() }}</div>
+        <div class="form-row center">{{ form.submit(class_='btn btn-primary') }}</div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="hero">
+    <div class="hero-panel">
+      <h1>Bienvenido a Compañero de Viaje</h1>
+      <p class="hero-sub">Organiza tus viajes, únete a planes y comparte experiencias.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('register') }}">Registro</a>
+        <a class="btn btn-primary" href="{{ url_for('login') }}">Iniciar Sesión</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

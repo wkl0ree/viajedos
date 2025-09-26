@@ -1,0 +1,89 @@
+:root{
+	--accent:#f4c2d1; /* rosa palo */
+	--accent-600:#e28aa2;
+	--accent-200:#fff0f3;
+	--danger:#c53030;
+	--muted:#6b7280;
+	--panel-bg:#ffffff;
+	--page-bg:#f6f8fb;
+	--text:#23303b;
+}
+body { font-family: 'Poppins', 'Segoe UI', Roboto, Arial, sans-serif; margin: 0; background:var(--page-bg); color:var(--text) }
+.topbar{background:linear-gradient(180deg,#ffffff,#fbfdff); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 8px rgba(35,48,59,0.04)}
+.app-title{font-weight:700; color:var(--accent-600); font-size:1.15rem}
+.nav .nav-link{margin-left:12px; color:var(--muted); text-decoration:none; padding:6px 8px; border-radius:6px}
+.nav .nav-link:hover{background:var(--accent-200); color:var(--accent-600)}
+.container{padding:28px; max-width:1100px; margin:0 auto}
+.panel{background:var(--panel-bg); padding:18px; border:1px solid rgba(35,48,59,0.06); border-radius:10px; margin-bottom:18px; box-shadow: 0 4px 18px rgba(35,48,59,0.03)}
+.form-panel{max-width:680px}
+.grid{display:block}
+.grid .panel{margin-bottom:18px}
+
+@media(min-width:900px){
+	.grid{display:grid; grid-template-columns: 1fr 1fr; gap:16px}
+}
+.travels{width:100%; border-collapse:collapse; font-family: inherit}
+.travels th, .travels td{border-bottom:1px solid rgba(35,48,59,0.06); padding:12px; text-align:left}
+.travels thead th{background:transparent; color:var(--muted); font-weight:700; text-transform:capitalize}
+.travels tbody tr:hover{background:rgba(44,82,130,0.03)}
+.travels tbody tr:hover{background:rgba(226,138,162,0.03)}
+
+.link-dest{color:var(--accent-600); font-weight:700; text-decoration:underline}
+.link-dest:hover{color:var(--accent)}
+
+.back-link{display:inline-block; padding:6px 10px; background:var(--accent-200); color:var(--accent-600); border-radius:6px; text-decoration:none; margin-bottom:10px}
+.back-link:hover{background:var(--accent-600); color:#fff}
+.btn{display:inline-block; padding:8px 12px; border-radius:8px; text-decoration:none; color:#fff; font-weight:600; border:none}
+.btn-primary{background:var(--accent); color:#fff}
+.btn-primary:hover{background:var(--accent-600)}
+.btn-join{background:#38a169}
+.btn-cancel{background:#ed8936}
+.btn-danger{background:var(--danger)}
+.joined{color:var(--muted); font-weight:600}
+.form-row{margin-bottom:12px}
+.form-row input, .form-row textarea, .form-row select{padding:10px; width:100%; box-sizing:border-box; border:1px solid rgba(35,48,59,0.06); border-radius:8px}
+.muted{color:var(--muted)}
+.dates{font-weight:600}
+
+/* Responsive */
+@media(max-width:900px){
+ 	.grid{grid-template-columns:1fr}
+}
+
+.flashes { list-style: none; padding: 0; margin-bottom:12px }
+.flashes li { padding: 8px; margin-bottom: 6px; border-radius: 6px; }
+.flashes li.success { background: #e6f8ef; color:#14532d }
+.flashes li.danger { background: #fff1f2; color:#701a1a }
+.flashes li.info { background: #e9f2ff; color:var(--accent-600) }
+
+/* Dashboard specific tweaks */
+.page-header h1{font-family:'Poppins', serif; text-align:center; color:var(--accent-600); margin:8px 0}
+.header-row{display:flex; justify-content:space-between; align-items:center}
+.welcome{font-size:1.05rem; color:var(--text)}
+.header-actions .btn{background:var(--accent)}
+.panel-sub{color:var(--muted); margin-bottom:8px}
+.meta{font-size:0.85rem; color:var(--muted); margin-top:4px}
+.create-form td{background:transparent; border-color:transparent}
+.create-form thead th{border-color:transparent; color:var(--muted)}
+
+/* Hero / Landing page */
+
+.hero{display:flex; align-items:center; justify-content:center; padding:60px 20px; background: linear-gradient(180deg, var(--page-bg) 0%, #fff 100%)}
+.hero-panel{background:var(--panel-bg); padding:28px; border-radius:12px; box-shadow:0 12px 40px rgba(35,48,59,0.06); max-width:760px; text-align:center}
+.hero-panel h1{margin:0 0 8px; color:var(--accent-600)}
+.hero-sub{color:var(--muted); margin-bottom:18px}
+.hero-actions a{margin:0 8px}
+
+/* Pale pink accents for links/buttons in trip views */
+.link-dest{color:#b85a7f; text-decoration:none; font-weight:700}
+.link-dest:hover{color:#9b4166; text-decoration:underline}
+.back-link{display:inline-block; margin-bottom:12px; color:#7a3b52; text-decoration:none}
+.back-link:hover{color:#5a2a3a}
+.participants{list-style:none; padding-left:0}
+.participants li{padding:6px 0; border-bottom:1px dashed rgba(35,48,59,0.04)}
+
+/* Centered auth */
+.center-wrap{display:flex; justify-content:center; align-items:center; padding:40px 10px}
+.auth-panel{width:360px}
+.center{text-align:center}
+

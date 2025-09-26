@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="panel form-panel">
+    <h2>Crear nuevo plan de viaje</h2>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="form-row">{{ form.destination.label }} {{ form.destination(size=40) }}</div>
+      <div class="form-row">{{ form.description.label }} {{ form.description(rows=4, cols=50) }}</div>
+      <div class="form-row">{{ form.start_date.label }} {{ form.start_date() }}</div>
+      <div class="form-row">{{ form.end_date.label }} {{ form.end_date() }}</div>
+      <div class="form-row">{{ form.submit(class_='btn btn-primary') }}</div>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="panel form-panel">
+    <h2>Registro</h2>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="form-row">{{ form.first_name.label }} {{ form.first_name(size=32) }}</div>
+      <div class="form-row">{{ form.last_name.label }} {{ form.last_name(size=32) }}</div>
+      <div class="form-row">{{ form.email.label }} {{ form.email(size=32) }}</div>
+      <div class="form-row">{{ form.password.label }} {{ form.password() }}</div>
+      <div class="form-row">{{ form.confirm.label }} {{ form.confirm() }}</div>
+      <div class="form-row">{{ form.submit(class_='btn btn-primary') }}</div>
+    </form>
+  </div>
+{% endblock %}

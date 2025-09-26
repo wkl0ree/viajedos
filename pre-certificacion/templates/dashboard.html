@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="page-header">
+    <h1>Tablero de Viajes</h1>
+    <div class="header-row">
+      <div class="header-actions">
+        <a class="btn btn-primary" href="{{ url_for('logout') }}">Cerrar Sesión</a>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <section class="panel">
+      <h3>Crear Nuevo Plan de Viaje</h3>
+      <p class="panel-sub">Rellena los datos o usa el botón para crear un nuevo plan</p>
+      <table class="travels create-form">
+        <thead>
+          <tr><th>Destino</th><th>Fecha Inicio</th><th>Fecha Fin</th><th>Descripción del Plan</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><em>Ej. París, Francia</em></td>
+            <td><em>dd/mm/aaaa</em></td>
+            <td><em>dd/mm/aaaa</em></td>
+            <td><em>Ej. City Tour & Museos</em></td>
+            <td><a class="btn btn-primary" href="{{ url_for('addtrip_alias') }}">Crear Plan</a></td>
+          </tr>
+        </tbody>
+      </table>
+      
+  <hr />
+  <h4>Tus horarios de viaje</h4>
+  {% if my_trips %}
+  <table class="travels">
+        <thead>
+          <tr><th>Descripción</th><th>Fecha inicio</th><th>Fecha fin</th><th>Plan</th><th>Acción</th></tr>
+        </thead>
+        <tbody>
+        {% for t in my_trips %}
+          <tr>
+            <td>
+              <strong><a class="link-dest" href="{{ url_for('trip_detail', trip_id=t.trip_id) }}">{{ t.destination }}</a></strong>
+              <div class="meta">Por: {{ t.owner.first_name if t.owner else '—' }}</div>
+            </td>
+            <td>{{ t.start_date }}</td>
+            <td>{{ t.end_date }}</td>
+            <td>{{ t.description[:40] ~ ('...' if t.description|length > 40 else '') }}</td>
+            <td>
+              <a class="btn btn-cancel" href="{{ url_for('cancel_trip', trip_id=t.trip_id) }}">Cancelar</a>
+              {% if t.user_id == current_user.user_id %}
+                <a class="btn btn-danger" href="{{ url_for('delete_trip', trip_id=t.trip_id) }}">Eliminar</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p>No has creado planes aún.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h3>Planes de otros usuarios</h3>
+      {% if other_trips %}
+      <table class="travels">
+        <thead>
+          <tr><th>Destino</th><th>Fecha inicio</th><th>Fecha fin</th><th>Acción</th></tr>
+        </thead>
+        <tbody>
+        {% for t in other_trips %}
+          <tr>
+            <td><a href="{{ url_for('trip_detail', trip_id=t.trip_id) }}">{{ t.destination }}</a>
+              <div class="meta">Por: {{ t.owner.first_name if t.owner else '—' }}</div>
+            </td>
+            <td>{{ t.start_date }}</td>
+            <td>{{ t.end_date }}</td>
+            <td>
+              {% if current_user in t.participants %}
+                <a class="btn btn-cancel" href="{{ url_for('cancel_trip', trip_id=t.trip_id) }}">Cancelar</a>
+              {% else %}
+                <a class="btn btn-join" href="{{ url_for('join_trip', trip_id=t.trip_id) }}">Unirse</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p>No hay planes de otros usuarios.</p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}
